@@ -1,6 +1,9 @@
 name: Sync Winspeed to Supabase
 
 on:
+  # Asia/Bangkok 01:17. Set ENABLE_CRON=true to run scheduled jobs.
+  schedule:
+    - cron: "17 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,6 +15,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_CRON == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
