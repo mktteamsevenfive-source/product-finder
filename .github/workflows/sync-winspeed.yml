@@ -1,0 +1,51 @@
+name: Sync Winspeed to Supabase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winspeed-supabase-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+      GOOGLE_SHEET_ID: "1gDombJZC5z5YDIJYW4jtjpOafMzbZeU-QdyMkpGnUgE"
+      GOOGLE_SHEET_RANGE: "winspeed_data!A:Z"
+      GOOGLE_STOCK_SHEET_RANGE: "'Stock all new'!A:I"
+      GOOGLE_WAREHOUSE_LOCATION_RANGE: "Warehouse_Location!A:G"
+      GOOGLE_INCOMING_SHEET_RANGE: "incoming!A:AZ"
+      GOOGLE_SHEET_COLUMN_OFFSET: "1"
+      GOOGLE_USER_SHEET_RANGE: "user!A:D"
+      PRUNE_STALE_PRODUCTS: "false"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Authenticate to Google Cloud with GitHub OIDC
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER || secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT || secrets.GCP_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+
+      - name: Install sync dependencies
+        run: python -m pip install --disable-pip-version-check -r cloud-run-sync/requirements.txt
+
+      - name: Sync sheet to Supabase Postgres
+        run: python cloud-run-sync/main.py

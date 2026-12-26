@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root{
+      --green:#00685A;
+      --orange:#FAB448;
+      --gold:#9F762B;
+      --bg:#F7F8F6;
+      --text:#1F2937;
+      --muted:#6B7280;
+      --border:#E5E7EB;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      font-weight:400;
+    }
+
+    body *,
+    button,
+    input,
+    label{
+      font-weight:400;
+    }
+
+    .header{
+      background:var(--green);
+      color:#fff;
+      padding:22px 20px;
+    }
+
+    .header-inner,
+    .container{
+      max-width:1500px;
+      margin:auto;
+    }
+
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .header-title{
+      min-width:0;
+    }
+
+    .header h1{
+      margin:0;
+      font-size:25px;
+      font-weight:800;
+    }
+
+    .header p{
+      margin:5px 0 0;
+      font-size:13px;
+      opacity:.88;
+    }
+
+    .user-area{
+      display:none;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+    }
+
+    .user-email{
+      max-width:300px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .logout-btn{
+      border:1px solid rgba(255,255,255,.55);
+      background:transparent;
+      color:#fff;
+      padding:7px 11px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .logout-btn:hover{
+      background:rgba(255,255,255,.08);
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .search-panel{
+      background:#fff;
+      border-radius:14px;
+      padding:20px;
+      border:1px solid var(--border);
+      box-shadow:0 2px 8px rgba(0,0,0,.06);
+      margin-bottom:20px;
+    }
+
+    .search-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr auto;
+      gap:12px;
+      align-items:end;
+    }
+
+    .field label,
+    .type-label{
+      display:block;
+      margin-bottom:6px;
+      font-size:12px;
+      font-weight:800;
+      color:var(--green);
+    }
+
+    .search-action{
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      gap:5px;
+    }
+
+    .last-updated{
+      font-size:10.5px;
+      color:var(--muted);
+      text-align:center;
+      white-space:nowrap;
+    }
+
+    input[type=text]{
+      width:100%;
+      height:44px;
+      padding:0 12px;
+      border-radius:9px;
+      border:1px solid #D1D5DB;
+      font-size:14px;
+      outline:none;
+    }
+
+    input[type=text]:focus{
+      border-color:var(--green);
+      box-shadow:0 0 0 2px rgba(0,104,90,.10);
+    }
+
+    .search-btn{
+      height:44px;
+      padding:0 24px;
+      border:0;
+      border-radius:9px;
+      background:var(--green);
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    .search-btn:disabled{
+      opacity:.55;
+      cursor:default;
+    }
+
+    .type-area{
+      margin-top:15px;
+    }
+
+    .type-options,
+    .examples{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .type-option{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      background:#F9FAFB;
+      border:1px solid var(--border);
+      border-radius:9px;
+      padding:8px 12px;
+      cursor:pointer;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .type-option input{
+      width:16px;
+      height:16px;
+      accent-color:var(--green);
+      margin:0;
+    }
+
+    .examples{
+      margin-top:14px;
+      gap:8px;
+    }
+
+    .example-chip{
+      padding:7px 10px;
+      border-radius:999px;
+      background:#FAFAF9;
+      border:1px solid var(--border);
+      font-size:11px;
+      cursor:pointer;
+      color:#4B5563;
+    }
+
+    .example-chip:hover{
+      border-color:var(--green);
+      color:var(--green);
+    }
+
+    .status-row{
+      margin:4px 0 16px;
+      min-height:22px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .results{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:14px;
+      border:1px solid var(--border);
+      padding:16px;
+      box-shadow:0 2px 8px rgba(0,0,0,.06);
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+
+    .image-wrap{
+      width:100%;
+      height:220px;
+      border:1px solid #EEF0F2;
+      border-radius:10px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      margin-bottom:12px;
+    }
+
+    .product-image{
+      max-width:92%;
+      max-height:92%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      display:block;
+    }
+
+    .no-image{
+      color:#9CA3AF;
+      font-size:12px;
+    }
+
+    .brand-row{
+      position:relative;
+      display:block;
+      min-height:14px;
+      line-height:14px;
+      padding-right:76px;
+    }
+
+    .brand{
+      font-size:11px;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.3px;
+      font-weight:700;
+    }
+
+    .sku{
+      margin-top:3px;
+      font-size:15px;
+      color:var(--green);
+      word-break:break-word;
+      font-weight:700;
+    }
+
+    .title{
+      margin-top:7px;
+      font-size:14px;
+      line-height:1.35;
+      min-height:42px;
+      max-height:42px;
+      overflow:hidden;
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+    }
+
+    .goodname{
+      margin-top:4px;
+      padding:6px 9px;
+      background:#F9FAFB;
+      border-radius:8px;
+      font-size:11.5px;
+      line-height:1.35;
+      color:#4B5563;
+      min-height:40px;
+      max-height:40px;
+      text-align:left;
+      overflow:hidden;
+      display:-webkit-box;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+    }
+
+    .goodname-label{
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .product-type-tag{
+      margin-top:7px;
+      align-self:flex-start;
+      font-size:10px;
+      color:#6B7280;
+    }
+
+    .status-badge{
+      position:absolute;
+      right:0;
+      top:-5px;
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:999px;
+      background:#FEE2E2;
+      color:#991B1B;
+      font-size:10.5px;
+      line-height:1.2;
+      white-space:nowrap;
+    }
+
+    .numbers{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .number-box{
+      padding:7px 5px;
+      border:1px solid #D7EAE5;
+      border-radius:8px;
+      text-align:center;
+      background:#EEF7F4;
+    }
+
+    .branch-stock-box{
+      padding:7px 5px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      text-align:center;
+      background:#FCFCFB;
+    }
+
+    .number-label,
+    .branch-stock-label{
+      font-size:10.5px;
+      line-height:1.2;
+      color:var(--muted);
+    }
+
+    .number-value{
+      margin-top:3px;
+      font-size:16px;
+      font-weight:700;
+      color:var(--green);
+    }
+
+    .branch-stock-value{
+      margin-top:3px;
+      font-size:16px;
+      font-weight:400;
+      color:var(--green);
+    }
+
+    .features{
+      margin-top:6px;
+      padding:9px 10px;
+      border:1px solid #EEF0F2;
+      border-radius:8px;
+      background:#FCFCFB;
+      color:#4B5563;
+      font-size:12px;
+      line-height:1.45;
+      white-space:pre-line;
+      max-height:150px;
+      overflow-y:auto;
+    }
+
+    .features-title{
+      margin-bottom:5px;
+      color:var(--green);
+      font-weight:800;
+    }
+
+    .branch-stocks{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:6px;
+      margin-top:6px;
+    }
+
+    .branch-stock-box{
+      padding:7px 3px;
+    }
+
+    .branch-stock-label{
+      font-size:9.5px;
+    }
+
+    .branch-stock-value{
+      font-size:14px;
+    }
+
+    .website{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:8px;
+      background:#FFFFFF;
+      border:1px solid var(--green);
+      text-align:center;
+    }
+
+    .website a{
+      color:var(--green);
+      text-decoration:none;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .website a:hover{
+      text-decoration:underline;
+    }
+
+    .loading{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .spinner{
+      width:14px;
+      height:14px;
+      border:2px solid #D1D5DB;
+      border-top-color:var(--green);
+      border-radius:50%;
+      animation:spin .7s linear infinite;
+    }
+
+    @keyframes spin{
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    .empty{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:35px;
+      text-align:center;
+      color:var(--muted);
+      grid-column:1/-1;
+    }
+
+
+    /* LOGIN */
+
+    .login-overlay{
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .login-card{
+      width:100%;
+      max-width:430px;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:32px;
+      box-shadow:0 10px 32px rgba(0,0,0,.10);
+      text-align:center;
+    }
+
+    .login-title{
+      color:var(--green);
+      font-size:24px;
+      font-weight:800;
+      margin:0 0 8px;
+    }
+
+    .login-subtitle{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      margin-bottom:24px;
+    }
+
+    .google-login-btn{
+      width:100%;
+      min-height:46px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:0 18px;
+      border:1px solid #D1D5DB;
+      border-radius:9px;
+      background:#fff;
+      color:#1F2937;
+      text-decoration:none;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .google-login-btn:hover{
+      border-color:var(--green);
+      background:#FAFAF9;
+    }
+
+    .google-login-btn.disabled{
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    .google-icon{
+      width:20px;
+      height:20px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      font-weight:700;
+      color:#4285F4;
+    }
+
+    .login-message{
+      min-height:18px;
+      margin-top:16px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .login-error{
+      color:#B91C1C;
+    }
+
+    .login-note{
+      margin-top:20px;
+      color:#9CA3AF;
+      font-size:11px;
+      line-height:1.5;
+    }
+
+
+    @media(max-width:1200px){
+      .results{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:900px){
+      .results{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+
+      .search-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .search-btn{
+        grid-column:1/-1;
+      }
+    }
+
+    @media(max-width:600px){
+      .container{
+        padding:12px;
+      }
+
+      .search-grid,
+      .results{
+        grid-template-columns:1fr;
+      }
+
+      .search-btn{
+        grid-column:auto;
+      }
+
+      .type-options{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .header h1{
+        font-size:21px;
+      }
+
+      .header-inner{
+        align-items:flex-start;
+      }
+
+      .user-area{
+        flex-direction:column;
+        align-items:flex-end;
+      }
+
+      .user-email{
+        max-width:150px;
+      }
+
+      .login-card{
+        padding:25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+
+  <div id="loginOverlay" class="login-overlay">
+
+    <div class="login-card">
+
+      <h2 class="login-title">
+        Sevenfive Product Finder
+      </h2>
+
+      <div class="login-subtitle">
+        Sign in with an authorised Google account to continue.
+      </div>
+
+      <a
+        id="googleLoginLink"
+        class="google-login-btn disabled"
+        href="#"
+        target="_top"
+      >
+        <span class="google-icon">G</span>
+        <span id="googleLoginText">
+          Preparing Google Sign-In...
+        </span>
+      </a>
+
+      <div
+        id="loginMessage"
+        class="login-message"
+      ></div>
+
+      <div class="login-note">
+        Access is available only to email addresses listed as
+        <strong>working</strong> in Sevenfive's authorised user list.
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <div class="header-inner">
+
+      <div class="header-title">
+
+        <h1>
+          Sevenfive Product Finder
+        </h1>
+
+        <p>
+          Search Sevenfive product data
+        </p>
+
+      </div>
+
+
+      <div
+        id="userArea"
+        class="user-area"
+      >
+
+        <div
+          id="userEmail"
+          class="user-email"
+        ></div>
+
+        <button
+          class="logout-btn"
+          onclick="logout()"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PRODUCT FINDER -->
+
+  <div class="container">
+
+    <div class="search-panel">
+
+      <div class="search-grid">
+
+        <div class="field">
+
+          <label for="productQuery">
+            Product Name
+          </label>
+
+          <input
+            id="productQuery"
+            type="text"
+            placeholder="Example: gn pan"
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="specQuery">
+            Specification
+          </label>
+
+          <input
+            id="specQuery"
+            type="text"
+            placeholder="Example: 1/1"
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <div class="search-action">
+
+          <div
+            id="lastUpdated"
+            class="last-updated"
+          >
+            Last updated: -
+          </div>
+
+          <button
+            id="searchBtn"
+            class="search-btn"
+            onclick="runSearch()"
+          >
+            Search
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="type-area">
+
+        <div class="type-label">
+          Product Type
+        </div>
+
+        <div class="type-options">
+
+          <label class="type-option">
+            <input
+              id="typeEquipment"
+              type="checkbox"
+              value="equipment"
+              checked
+            >
+            Equipment
+          </label>
+
+          <label class="type-option">
+            <input
+              id="typeOther"
+              type="checkbox"
+              value="other"
+            >
+            Other Product
+          </label>
+
+          <label class="type-option">
+            <input
+              id="typeSpare"
+              type="checkbox"
+              value="spare"
+            >
+            Spare Parts
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <div class="examples">
+
+        <div
+          class="example-chip"
+          onclick="quickSearch('induction','3500w',['equipment'])"
+        >
+          Induction + 3500W
+        </div>
+
+        <div
+          class="example-chip"
+          onclick="quickSearch('fryer','8l electric',['equipment'])"
+        >
+          Fryer + 8L Electric
+        </div>
+
+        <div
+          class="example-chip"
+          onclick="quickSearch('gn pan','1/1',['other'])"
+        >
+          GN Pan + 1/1
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="status"
+      class="status-row"
+    ></div>
+
+
+    <div
+      id="results"
+      class="results"
+    ></div>
+
+  </div>
+
+
+  <script>
+
+    /************************************************************
+     * SESSION
+     ************************************************************/
+
+    const SESSION_STORAGE_KEY =
+      'sevenfive_product_finder_session';
+
+    let sessionToken =
+      localStorage.getItem(
+        SESSION_STORAGE_KEY
+      ) || '';
+
+    let googleLoginUrlLoading =
+      false;
+
+
+    /************************************************************
+     * START
+     ************************************************************/
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      function() {
+
+        document
+          .getElementById(
+            'productQuery'
+          )
+          .addEventListener(
+            'keydown',
+            function(e) {
+
+              if (
+                e.key === 'Enter'
+              ) {
+                runSearch();
+              }
+
+            }
+          );
+
+
+        document
+          .getElementById(
+            'specQuery'
+          )
+          .addEventListener(
+            'keydown',
+            function(e) {
+
+              if (
+                e.key === 'Enter'
+              ) {
+                runSearch();
+              }
+
+            }
+          );
+
+
+        initialiseAccess();
+
+        // Google OAuth state is valid for 10 minutes.
+        // Refresh the prepared sign-in link periodically.
+        setInterval(
+          function() {
+
+            if (
+              document
+                .getElementById(
+                  'loginOverlay'
+                )
+                .style.display !== 'none'
+            ) {
+              prepareGoogleLoginLink();
+            }
+
+          },
+          5 * 60 * 1000
+        );
+
+      }
+    );
+
+
+    /************************************************************
+     * INITIAL ACCESS
+     *
+     * google.script.url.getLocation() can read the real
+     * Apps Script Web App URL fragment even though HTML Service
+     * itself runs inside an iframe.
+     ************************************************************/
+
+    function initialiseAccess() {
+
+      google.script.url.getLocation(
+        function(location) {
+
+          const hash =
+            String(
+              location &&
+              location.hash
+                ? location.hash
+                : ''
+            );
+
+          const oauthToken =
+            getSessionTokenFromHash(
+              hash
+            );
+
+
+          if (oauthToken) {
+
+            sessionToken =
+              oauthToken;
+
+            localStorage.setItem(
+              SESSION_STORAGE_KEY,
+              sessionToken
+            );
+
+            // Remove #session=... from visible URL after storing it.
+            google.script.history.replace(
+              {},
+              {},
+              ''
+            );
+
+          }
+
+
+          if (!sessionToken) {
+
+            showLogin();
+
+            return;
+
+          }
+
+
+          validateCurrentSession();
+
+        }
+      );
+
+    }
+
+
+    function getSessionTokenFromHash(
+      hash
+    ) {
+
+      hash =
+        String(
+          hash || ''
+        )
+          .replace(
+            /^#/,
+            ''
+          )
+          .trim();
+
+
+      if (!hash) {
+        return '';
+      }
+
+
+      const params =
+        new URLSearchParams(
+          hash
+        );
+
+
+      return String(
+        params.get(
+          'session'
+        ) || ''
+      ).trim();
+
+    }
+
+
+    /************************************************************
+     * SESSION VALIDATION
+     ************************************************************/
+
+    function validateCurrentSession() {
+
+      google.script.run
+
+        .withSuccessHandler(
+          function(result) {
+
+            if (
+              result &&
+              result.valid
+            ) {
+
+              loginSuccessUI(
+                result.email
+              );
+
+              loadLastUpdated();
+
+            } else {
+
+              clearLocalSession();
+
+              showLogin();
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function() {
+
+            clearLocalSession();
+
+            showLogin();
+
+          }
+        )
+
+        .checkSession(
+          sessionToken
+        );
+
+    }
+
+
+    /************************************************************
+     * PREPARE GOOGLE LOGIN LINK
+     *
+     * The actual OAuth URL is created by Code.gs.
+     * We prepare the URL BEFORE the user clicks so that the
+     * browser performs a normal target="_top" navigation.
+     ************************************************************/
+
+    function prepareGoogleLoginLink() {
+
+      if (
+        googleLoginUrlLoading
+      ) {
+        return;
+      }
+
+
+      googleLoginUrlLoading =
+        true;
+
+
+      const link =
+        document.getElementById(
+          'googleLoginLink'
+        );
+
+
+      const text =
+        document.getElementById(
+          'googleLoginText'
+        );
+
+
+      link.classList.add(
+        'disabled'
+      );
+
+
+      link.href =
+        '#';
+
+
+      text.textContent =
+        'Preparing Google Sign-In...';
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function(url) {
+
+            googleLoginUrlLoading =
+              false;
+
+
+            if (!url) {
+
+              setLoginError(
+                'Unable to start Google Sign-In.'
+              );
+
+              return;
+            }
+
+
+            link.href =
+              String(
+                url
+              );
+
+
+            link.classList.remove(
+              'disabled'
+            );
+
+
+            text.textContent =
+              'Continue with Google';
+
+
+            setLoginError(
+              ''
+            );
+
+          }
+        )
+
+        .withFailureHandler(
+          function(error) {
+
+            googleLoginUrlLoading =
+              false;
+
+
+            link.classList.add(
+              'disabled'
+            );
+
+
+            link.href =
+              '#';
+
+
+            text.textContent =
+              'Continue with Google';
+
+
+            setLoginError(
+              getErrorMessage(
+                error,
+                'Unable to start Google Sign-In.'
+              )
+            );
+
+          }
+        )
+
+        .getGoogleLoginUrl();
+
+    }
+
+
+    /************************************************************
+     * LOGIN UI
+     ************************************************************/
+
+    function showLogin() {
+
+      document
+        .getElementById(
+          'loginOverlay'
+        )
+        .style.display =
+          'flex';
+
+
+      document
+        .getElementById(
+          'userArea'
+        )
+        .style.display =
+          'none';
+
+
+      prepareGoogleLoginLink();
+
+    }
+
+
+    function loginSuccessUI(
+      email
+    ) {
+
+      document
+        .getElementById(
+          'loginOverlay'
+        )
+        .style.display =
+          'none';
+
+
+      document
+        .getElementById(
+          'userArea'
+        )
+        .style.display =
+          'flex';
+
+
+      document
+        .getElementById(
+          'userEmail'
+        )
+        .textContent =
+          email || '';
+
+    }
+
+
+    function setLoginError(
+      message
+    ) {
+
+      const el =
+        document.getElementById(
+          'loginMessage'
+        );
+
+
+      el.textContent =
+        message || '';
+
+
+      el.className =
+        message
+          ? 'login-message login-error'
+          : 'login-message';
+
+    }
+
+
+    /************************************************************
+     * LOGOUT
+     ************************************************************/
+
+    function logout() {
+
+      const oldToken =
+        sessionToken;
+
+
+      clearLocalSession();
+
+
+      document
+        .getElementById(
+          'results'
+        )
+        .innerHTML =
+          '';
+
+
+      document
+        .getElementById(
+          'status'
+        )
+        .textContent =
+          '';
+
+
+      document
+        .getElementById(
+          'lastUpdated'
+        )
+        .textContent =
+          'Last updated: -';
+
+
+      document
+        .getElementById(
+          'userEmail'
+        )
+        .textContent =
+          '';
+
+
+      showLogin();
+
+
+      if (oldToken) {
+
+        google.script.run
+
+          .withFailureHandler(
+            function() {}
+          )
+
+          .logoutSession(
+            oldToken
+          );
+
+      }
+
+    }
+
+
+    function clearLocalSession() {
+
+      sessionToken =
+        '';
+
+      localStorage.removeItem(
+        SESSION_STORAGE_KEY
+      );
+
+    }
+
+
+    /************************************************************
+     * SESSION EXPIRED
+     ************************************************************/
+
+    function isSessionExpiredError(
+      error
+    ) {
+
+      const message =
+        getErrorMessage(
+          error,
+          ''
+        );
+
+
+      return message
+        .toUpperCase()
+        .includes(
+          'SESSION_EXPIRED'
+        );
+
+    }
+
+
+    function handleSessionExpired() {
+
+      clearLocalSession();
+
+
+      document
+        .getElementById(
+          'results'
+        )
+        .innerHTML =
+          '';
+
+
+      document
+        .getElementById(
+          'status'
+        )
+        .textContent =
+          '';
+
+
+      document
+        .getElementById(
+          'lastUpdated'
+        )
+        .textContent =
+          'Last updated: -';
+
+
+      showLogin();
+
+
+      setLoginError(
+        'Your session has expired. Please sign in again.'
+      );
+
+    }
+
+
+    /************************************************************
+     * LAST UPDATED
+     ************************************************************/
+
+    function loadLastUpdated() {
+
+      if (!sessionToken) {
+        return;
+      }
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function(value) {
+
+            const el =
+              document.getElementById(
+                'lastUpdated'
+              );
+
+
+            if (
+              value &&
+              String(
+                value
+              ).trim() !== ''
+            ) {
+
+              el.textContent =
+                'Last updated: ' +
+                String(
+                  value
+                ).trim();
+
+            } else {
+
+              el.textContent =
+                'Last updated: -';
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function(error) {
+
+            if (
+              isSessionExpiredError(
+                error
+              )
+            ) {
+
+              handleSessionExpired();
+
+              return;
+            }
+
+
+            document
+              .getElementById(
+                'lastUpdated'
+              )
+              .textContent =
+                'Last updated: -';
+
+          }
+        )
+
+        .getLastUpdated(
+          sessionToken
+        );
+
+    }
+
+
+    /************************************************************
+     * PRODUCT TYPES
+     ************************************************************/
+
+    function getSelectedProductTypes() {
+
+      const a =
+        [];
+
+
+      if (
+        document
+          .getElementById(
+            'typeEquipment'
+          )
+          .checked
+      ) {
+        a.push(
+          'equipment'
+        );
+      }
+
+
+      if (
+        document
+          .getElementById(
+            'typeOther'
+          )
+          .checked
+      ) {
+        a.push(
+          'other'
+        );
+      }
+
+
+      if (
+        document
+          .getElementById(
+            'typeSpare'
+          )
+          .checked
+      ) {
+        a.push(
+          'spare'
+        );
+      }
+
+
+      return a;
+
+    }
+
+
+    function setProductTypes(
+      types
+    ) {
+
+      types =
+        Array.isArray(
+          types
+        )
+          ? types
+          : [];
+
+
+      document
+        .getElementById(
+          'typeEquipment'
+        )
+        .checked =
+          types.includes(
+            'equipment'
+          );
+
+
+      document
+        .getElementById(
+          'typeOther'
+        )
+        .checked =
+          types.includes(
+            'other'
+          );
+
+
+      document
+        .getElementById(
+          'typeSpare'
+        )
+        .checked =
+          types.includes(
+            'spare'
+          );
+
+    }
+
+
+    /************************************************************
+     * QUICK SEARCH
+     ************************************************************/
+
+    function quickSearch(
+      product,
+      spec,
+      types
+    ) {
+
+      document
+        .getElementById(
+          'productQuery'
+        )
+        .value =
+          product;
+
+
+      document
+        .getElementById(
+          'specQuery'
+        )
+        .value =
+          spec;
+
+
+      setProductTypes(
+        types
+      );
+
+
+      runSearch();
+
+    }
+
+
+    /************************************************************
+     * SEARCH
+     ************************************************************/
+
+    function runSearch() {
+
+      if (!sessionToken) {
+
+        handleSessionExpired();
+
+        return;
+
+      }
+
+
+      const productQuery =
+        document
+          .getElementById(
+            'productQuery'
+          )
+          .value
+          .trim();
+
+
+      const specQuery =
+        document
+          .getElementById(
+            'specQuery'
+          )
+          .value
+          .trim();
+
+
+      const productTypes =
+        getSelectedProductTypes();
+
+
+      if (!productQuery) {
+
+        return showError(
+          'Please enter a product name.'
+        );
+
+      }
+
+
+      if (
+        !productTypes.length
+      ) {
+
+        return showError(
+          'Please select at least one Product Type.'
+        );
+
+      }
+
+
+      setLoading(
+        true
+      );
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function(data) {
+
+            setLoading(
+              false
+            );
+
+            showResults(
+              data
+            );
+
+          }
+        )
+
+        .withFailureHandler(
+          function(error) {
+
+            setLoading(
+              false
+            );
+
+
+            if (
+              isSessionExpiredError(
+                error
+              )
+            ) {
+
+              handleSessionExpired();
+
+              return;
+
+            }
+
+
+            showError(
+              getErrorMessage(
+                error,
+                'Search failed.'
+              )
+            );
+
+          }
+        )
+
+        .searchProducts(
+          sessionToken,
+          productQuery,
+          specQuery,
+          productTypes
+        );
+
+    }
+
+
+    /************************************************************
+     * RESULTS
+     ************************************************************/
+
+    function showResults(
+      data
+    ) {
+
+      const status =
+        document.getElementById(
+          'status'
+        );
+
+
+      const results =
+        document.getElementById(
+          'results'
+        );
+
+
+      results.innerHTML =
+        '';
+
+
+      if (
+        !data ||
+        !data.products ||
+        !data.products.length
+      ) {
+
+        status.textContent =
+          data &&
+          data.message
+            ? data.message
+            : '0 products found';
+
+
+        results.innerHTML =
+          '<div class="empty">No matching products found.</div>';
+
+
+        return;
+
+      }
+
+
+      updateLastUpdated(
+        data.products
+      );
+
+
+      status.textContent =
+        data.count +
+        (
+          data.count === 1
+            ? ' product found'
+            : ' products found'
+        );
+
+
+      results.innerHTML =
+        data.products
+          .map(
+            productCard
+          )
+          .join('');
+
+    }
+
+
+    /************************************************************
+     * LAST UPDATED FROM RESULT
+     ************************************************************/
+
+    function parseNowValue(
+      value
+    ) {
+
+      const s =
+        String(
+          value || ''
+        )
+          .trim();
+
+
+      const m =
+        s.match(
+          /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/
+        );
+
+
+      if (!m) {
+        return null;
+      }
+
+
+      return new Date(
+        Number(
+          m[3]
+        ),
+        Number(
+          m[2]
+        ) - 1,
+        Number(
+          m[1]
+        ),
+        Number(
+          m[4]
+        ),
+        Number(
+          m[5]
+        ),
+        Number(
+          m[6] || 0
+        )
+      );
+
+    }
+
+
+    function updateLastUpdated(
+      products
+    ) {
+
+      let latestText =
+        '';
+
+      let latestDate =
+        null;
+
+
+      (
+        products || []
+      )
+        .forEach(
+          function(p) {
+
+            const value =
+              firstValue(
+                p,
+                [
+                  'now',
+                  'Now'
+                ]
+              );
+
+
+            if (!value) {
+              return;
+            }
+
+
+            const d =
+              parseNowValue(
+                value
+              );
+
+
+            if (
+              d &&
+              (
+                !latestDate ||
+                d > latestDate
+              )
+            ) {
+
+              latestDate =
+                d;
+
+              latestText =
+                String(
+                  value
+                ).trim();
+
+            } else if (
+              !latestText
+            ) {
+
+              latestText =
+                String(
+                  value
+                ).trim();
+
+            }
+
+          }
+        );
+
+
+      if (
+        latestText
+      ) {
+
+        document
+          .getElementById(
+            'lastUpdated'
+          )
+          .textContent =
+            'Last updated: ' +
+            latestText;
+
+      }
+
+    }
+
+
+    /************************************************************
+     * PRODUCT HELPERS
+     ************************************************************/
+
+    function firstValue(
+      obj,
+      keys,
+      fallback = ''
+    ) {
+
+      for (
+        const key
+        of keys
+      ) {
+
+        const v =
+          obj &&
+          obj[key];
+
+
+        if (
+          v !== undefined &&
+          v !== null &&
+          String(
+            v
+          ).trim() !== ''
+        ) {
+          return v;
+        }
+
+      }
+
+
+      return fallback;
+
+    }
+
+
+    function isUrl(
+      v
+    ) {
+
+      return /^https?:\/\//i.test(
+        String(
+          v || ''
+        ).trim()
+      );
+
+    }
+
+
+    function isImageUrl(
+      v
+    ) {
+
+      const s =
+        String(
+          v || ''
+        ).trim();
+
+
+      return (
+        /^https?:\/\//i.test(
+          s
+        ) &&
+        (
+          /\.(jpg|jpeg|png|webp|gif|avif)(\?|$)/i.test(
+            s
+          ) ||
+          /cdn\.shopify\.com/i.test(
+            s
+          )
+        )
+      );
+
+    }
+
+
+    function usableText(
+      v
+    ) {
+
+      const s =
+        String(
+          v || ''
+        ).trim();
+
+
+      return (
+        s &&
+        !isUrl(
+          s
+        )
+      )
+        ? s
+        : '';
+
+    }
+
+
+    /************************************************************
+     * NORMALISE PRODUCT
+     ************************************************************/
+
+    function normaliseProduct(
+      p
+    ) {
+
+      const directImage =
+        firstValue(
+          p,
+          [
+            'image',
+            'imageLink',
+            'linkImage',
+            'link image'
+          ]
+        );
+
+
+      const directWebsite =
+        firstValue(
+          p,
+          [
+            'website',
+            'url',
+            'productUrl',
+            'productURL'
+          ]
+        );
+
+
+      const directTitle =
+        firstValue(
+          p,
+          [
+            'title',
+            'websiteTitle',
+            'websiteProductName',
+            'productName'
+          ]
+        );
+
+
+      const directFeatures =
+        firstValue(
+          p,
+          [
+            'Features and Specifications',
+            'featuresAndSpecifications',
+            'featureSpecifications',
+            'features',
+            'specifications',
+            'specs'
+          ]
+        );
+
+
+      const image =
+        isImageUrl(
+          directImage
+        )
+          ? directImage
+          : isImageUrl(
+              directTitle
+            )
+              ? directTitle
+              : isImageUrl(
+                  directFeatures
+                )
+                  ? directFeatures
+                  : '';
+
+
+      const website =
+        (
+          isUrl(
+            directWebsite
+          ) &&
+          !isImageUrl(
+            directWebsite
+          )
+        )
+          ? directWebsite
+          : (
+              (
+                isUrl(
+                  directImage
+                ) &&
+                !isImageUrl(
+                  directImage
+                )
+              )
+                ? directImage
+                : ''
+            );
+
+
+      let title =
+        usableText(
+          directTitle
+        );
+
+
+      if (!title) {
+        title =
+          usableText(
+            directFeatures
+          );
+      }
+
+
+      if (!title) {
+
+        title =
+          usableText(
+            firstValue(
+              p,
+              [
+                'websiteName',
+                'shopifyTitle',
+                'productTitle'
+              ]
+            )
+          );
+
+      }
+
+
+      const featureCandidates =
+        [
+          p[
+            'Features and Specifications'
+          ],
+          p.featuresAndSpecifications,
+          p.featureSpecifications,
+          p.specifications,
+          p.specs,
+          p.features
+        ];
+
+
+      let features =
+        '';
+
+
+      for (
+        const candidate
+        of featureCandidates
+      ) {
+
+        const t =
+          usableText(
+            candidate
+          );
+
+
+        if (
+          t &&
+          t !== title
+        ) {
+
+          features =
+            t;
+
+          break;
+
+        }
+
+      }
+
+
+      return {
+
+        image:
+          image,
+
+        website:
+          website,
+
+        title:
+          title,
+
+        features:
+          features,
+
+        brand:
+          firstValue(
+            p,
+            [
+              'brand',
+              'ยี่ห้อ'
+            ]
+          ),
+
+        sku:
+          firstValue(
+            p,
+            [
+              'sku',
+              'goodCode',
+              'GoodCode'
+            ]
+          ),
+
+        goodName:
+          firstValue(
+            p,
+            [
+              'goodName',
+              'GoodName1'
+            ]
+          ),
+
+        productType:
+          firstValue(
+            p,
+            [
+              'productType',
+              'Product Type'
+            ]
+          ),
+
+        status:
+          firstValue(
+            p,
+            [
+              'status'
+            ]
+          ),
+
+        totalStock:
+          firstValue(
+            p,
+            [
+              'totalStock',
+              'Total Stock'
+            ],
+            0
+          ),
+
+        incoming:
+          firstValue(
+            p,
+            [
+              'incoming',
+              'จำนวนสินค้ากำลังเข้าทั้งหมด'
+            ],
+            0
+          ),
+
+        price:
+          firstValue(
+            p,
+            [
+              'price',
+              'ราคาสินค้า'
+            ],
+            0
+          ),
+
+        stockNI:
+          firstValue(
+            p,
+            [
+              'stockNI',
+              'Stock NI'
+            ],
+            0
+          ),
+
+        stockSH:
+          firstValue(
+            p,
+            [
+              'stockSH',
+              'Stock SH'
+            ],
+            0
+          ),
+
+        stockPK:
+          firstValue(
+            p,
+            [
+              'stockPK',
+              'Stock PK'
+            ],
+            0
+          ),
+
+        stockSM:
+          firstValue(
+            p,
+            [
+              'stockSM',
+              'Stock SM'
+            ],
+            0
+          ),
+
+        stock04:
+          firstValue(
+            p,
+            [
+              'stock04',
+              'Stock 04'
+            ],
+            0
+          ),
+
+        now:
+          firstValue(
+            p,
+            [
+              'now',
+              'Now'
+            ]
+          )
+
+      };
+
+    }
+
+
+    /************************************************************
+     * PRODUCT CARD
+     ************************************************************/
+
+    function productCard(
+      raw
+    ) {
+
+      const p =
+        normaliseProduct(
+          raw
+        );
+
+
+      const imageHtml =
+        p.image
+          ? `
+            <img
+              src="${escapeHtml(p.image)}"
+              class="product-image"
+              loading="lazy"
+              alt="${escapeHtml(p.title)}"
+              referrerpolicy="no-referrer"
+              onerror="
+                this.style.display='none';
+                this.nextElementSibling.style.display='block';
+              "
+            >
+            <div
+              class="no-image"
+              style="display:none"
+            >
+              No image
+            </div>
+          `
+          : `
+            <div class="no-image">
+              No image
+            </div>
+          `;
+
+
+      const statusHtml =
+        p.status
+          ? `
+            <div class="status-badge">
+              ${escapeHtml(p.status)}
+            </div>
+          `
+          : '';
+
+
+      const featuresHtml =
+        p.features
+          ? `
+            <div class="features">
+              <div class="features-title">
+                Key Features &amp; Specifications
+              </div>
+              ${escapeHtml(p.features)}
+            </div>
+          `
+          : '';
+
+
+      const websiteHtml =
+        p.website
+          ? `
+            <div class="website">
+              <a
+                href="${escapeHtml(p.website)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open 75 Website
+              </a>
+            </div>
+          `
+          : '';
+
+
+      return `
+        <div class="card">
+
+          <div class="image-wrap">
+            ${imageHtml}
+          </div>
+
+          <div class="brand-row">
+
+            <div class="brand">
+              ${escapeHtml(p.brand)}
+            </div>
+
+            ${statusHtml}
+
+          </div>
+
+          <div class="sku">
+            ${escapeHtml(p.sku)}
+          </div>
+
+          <div class="title">
+            ${escapeHtml(p.title)}
+          </div>
+
+          <div class="goodname">
+            <span class="goodname-label">
+              Winspeed:
+            </span>
+            ${escapeHtml(p.goodName)}
+          </div>
+
+          <div class="product-type-tag">
+            ${escapeHtml(p.productType)}
+          </div>
+
+          <div class="numbers">
+
+            <div class="number-box">
+              <div class="number-label">
+                Total Stock
+              </div>
+              <div class="number-value">
+                ${formatNumber(p.totalStock)}
+              </div>
+            </div>
+
+            <div class="number-box">
+              <div class="number-label">
+                Incoming
+              </div>
+              <div class="number-value">
+                ${formatNumber(p.incoming)}
+              </div>
+            </div>
+
+            <div class="number-box">
+              <div class="number-label">
+                Price excl. VAT
+              </div>
+              <div class="number-value">
+                ${formatNumber(p.price)}
+              </div>
+            </div>
+
+          </div>
+
+          <div class="branch-stocks">
+
+            <div class="branch-stock-box">
+              <div class="branch-stock-label">
+                Stock NI
+              </div>
+              <div class="branch-stock-value">
+                ${formatNumber(p.stockNI)}
+              </div>
+            </div>
+
+            <div class="branch-stock-box">
+              <div class="branch-stock-label">
+                Stock SH
+              </div>
+              <div class="branch-stock-value">
+                ${formatNumber(p.stockSH)}
+              </div>
+            </div>
+
+            <div class="branch-stock-box">
+              <div class="branch-stock-label">
+                Stock PK
+              </div>
+              <div class="branch-stock-value">
+                ${formatNumber(p.stockPK)}
+              </div>
+            </div>
+
+            <div class="branch-stock-box">
+              <div class="branch-stock-label">
+                Stock SM
+              </div>
+              <div class="branch-stock-value">
+                ${formatNumber(p.stockSM)}
+              </div>
+            </div>
+
+            <div class="branch-stock-box">
+              <div class="branch-stock-label">
+                Stock 04
+              </div>
+              <div class="branch-stock-value">
+                ${formatNumber(p.stock04)}
+              </div>
+            </div>
+
+          </div>
+
+          ${featuresHtml}
+
+          ${websiteHtml}
+
+        </div>
+      `;
+
+    }
+
+
+    /************************************************************
+     * UI
+     ************************************************************/
+
+    function setLoading(
+      isLoading
+    ) {
+
+      const button =
+        document.getElementById(
+          'searchBtn'
+        );
+
+
+      const status =
+        document.getElementById(
+          'status'
+        );
+
+
+      button.disabled =
+        isLoading;
+
+
+      if (
+        isLoading
+      ) {
+
+        button.textContent =
+          'Searching...';
+
+
+        status.innerHTML =
+          '<span class="loading"><span class="spinner"></span>Searching products...</span>';
+
+      } else {
+
+        button.textContent =
+          'Search';
+
+      }
+
+    }
+
+
+    function showError(
+      message
+    ) {
+
+      document
+        .getElementById(
+          'status'
+        )
+        .textContent =
+          message ||
+          'Error';
+
+
+      document
+        .getElementById(
+          'results'
+        )
+        .innerHTML =
+          '';
+
+    }
+
+
+    function getErrorMessage(
+      error,
+      fallback
+    ) {
+
+      if (
+        error &&
+        error.message
+      ) {
+        return String(
+          error.message
+        );
+      }
+
+
+      return fallback ||
+        'Error';
+
+    }
+
+
+    function formatNumber(
+      value
+    ) {
+
+      const n =
+        Number(
+          value || 0
+        );
+
+
+      return n.toLocaleString(
+        'en-GB',
+        {
+          maximumFractionDigits:2
+        }
+      );
+
+    }
+
+
+    function escapeHtml(
+      value
+    ) {
+
+      return String(
+        value === null ||
+        value === undefined
+          ? ''
+          : value
+      )
+        .replace(
+          /&/g,
+          '&amp;'
+        )
+        .replace(
+          /</g,
+          '&lt;'
+        )
+        .replace(
+          />/g,
+          '&gt;'
+        )
+        .replace(
+          /"/g,
+          '&quot;'
+        )
+        .replace(
+          /'/g,
+          '&#039;'
+        );
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+/* Theme tokens resolve at use time so .dark and .light-scope can swap them. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-2: var(--brand-soft-2);
+  --color-brand-line: var(--brand-line);
+  --color-heading: var(--heading);
+  --color-accent: var(--accent);
+  --color-canvas: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-2: var(--warning-soft-2);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
+  --color-peach: var(--peach);
+}
+
+@layer base {
+  /* .light-scope keeps product photos and printable previews on a light surface in dark mode. */
+  :root,
+  .light-scope {
+    color-scheme: light;
+
+    /* 2.1 Brand & Primary Colors (เขียวมรกต Forest Emerald) */
+    --brand: #0c7255;
+    --brand-strong: #095a43;
+    --brand-dark: #0b3b31;
+    --brand-solid: #0c7255; /* fill behind white text; same in both themes */
+    --brand-soft: #e8f5ef;
+    --brand-soft-2: #d8efe4;
+    --brand-line: #a7d7bf;
+    --heading: #0b3b31;
+
+    /* 2.2 Accent Color (ทองเหลือง Brass Gold) */
+    --accent: #d8a85d;
+    --accent-soft: #fdf8ef;
+
+    /* 2.3 Surface & Neutral Colors (พื้นผิวและตัวอักษร) */
+    --background: #f2f5f3;
+    --surface: #ffffff;
+    --surface-soft: #f7f9f8;
+    --surface-muted: #edf1ef;
+    --text: #13231e;
+    --text-secondary: #344a42;
+    --muted: #66756f;
+    --faint: #9aa7a1;
+    --border: #dce5e1;
+    --border-strong: #c8d1cd;
+
+    /* 2.4 Semantic Status Colors */
+    --success: #087443;
+    --success-soft: #eaf8f0;
+    --danger: #b42318;
+    --danger-soft: #fff0ee;
+    --danger-line: #e4b4ac;
+    --warning: #9a6700;
+    --warning-soft: #fff7df;
+    --warning-soft-2: #fdf0cf;
+    --info: #0369a1;
+    --info-soft: #f0f9ff;
+    --info-line: #bae6fd;
+    --peach: #fce4d6;
+
+    /* 2.5 Radius & Elevation */
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+
+    --shadow: 0 20px 60px rgba(11, 35, 27, 0.05), 0 4px 18px rgba(11, 35, 27, 0.015);
+    --shadow-hover: 0 28px 75px rgba(11, 35, 27, 0.10), 0 6px 24px rgba(11, 35, 27, 0.04);
+
+    --scrollbar-track: #eef2f0;
+    --scrollbar-thumb: #cbd5d0;
+    --scrollbar-thumb-hover: #9ab0a6;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+
+    --brand: #3cbf93;
+    --brand-strong: #5fd3aa;
+    --brand-soft: #123227;
+    --brand-soft-2: #17402f;
+    --brand-line: #2b5c4a;
+    --heading: #d6efe4;
+
+    --accent-soft: #2b2416;
+
+    --background: #0b1210;
+    --surface: #121b18;
+    --surface-soft: #17221e;
+    --surface-muted: #1d2925;
+    --text: #e4ece8;
+    --text-secondary: #bccac4;
+    --muted: #8fa199;
+    --faint: #66776f;
+    --border: #26332e;
+    --border-strong: #34443e;
+
+    --success: #4cc98a;
+    --success-soft: #0f2c1e;
+    --danger: #f2766b;
+    --danger-soft: #351714;
+    --danger-line: #6b2a24;
+    --warning: #e6b553;
+    --warning-soft: #2e2510;
+    --warning-soft-2: #3a2f14;
+    --info: #6cc3ef;
+    --info-soft: #0e2533;
+    --info-line: #1f4a63;
+    --peach: #3a2a20;
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 4px 18px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 28px 75px rgba(0, 0, 0, 0.5), 0 6px 24px rgba(0, 0, 0, 0.3);
+
+    --scrollbar-track: #17221e;
+    --scrollbar-thumb: #34443e;
+    --scrollbar-thumb-hover: #4a5d56;
+  }
+
+  .light-scope {
+    color: var(--text);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(circle at 5% 0%, rgba(12, 114, 85, 0.12), transparent 45rem),
+      radial-gradient(circle at 95% 100%, rgba(216, 168, 93, 0.08), transparent 45rem),
+      var(--background);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Eyebrow Label with Brass Gold Indicator */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 18px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: "";
+}
+
+/* Quick Discount Button Styling (from Design Guide) */
+.quick-discount-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.75rem;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quick-discount-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateY(-1px);
+}
+
+.quick-discount-btn.active {
+  background: var(--brand-solid);
+  border-color: var(--brand-solid);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(12, 114, 85, 0.25);
+}
+
+/* Chip Buttons (Scanner style) */
+.chip-btn {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateY(-1px);
+}
+
+.chip-btn.active {
+  border-color: var(--brand-solid);
+  background: var(--brand-solid);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(12, 114, 85, 0.25);
+}
+
+/* Discount Calculator Box in Modal */
+.discount-calc-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--brand-soft) 50%, transparent), color-mix(in srgb, var(--surface) 90%, transparent));
+  border: 1px solid color-mix(in srgb, var(--brand) 16%, transparent);
+  box-shadow: 0 4px 16px rgba(11, 35, 27, 0.03);
+}
+
+/* Pulse Dot Animation for Live In-Stock Indicator */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22a06b;
+  box-shadow: 0 0 0 0 rgba(34, 160, 107, 0.7);
+  animation: pulse-dot 2.0s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  margin-right: 5px;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 160, 107, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 160, 107, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 160, 107, 0);
+  }
+}
+
+/* Empty Result Visual (Floating icon with rotating dashed circle) */
+.empty-visual {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 30px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.empty-visual::before,
+.empty-visual::after {
+  position: absolute;
+  border: 2px solid rgba(12, 114, 85, 0.18);
+  border-radius: 50%;
+  content: "";
+}
+
+.empty-visual::before {
+  inset: -8px;
+  border-style: dashed;
+  animation: rotate-dashed 25s linear infinite;
+}
+
+.empty-visual::after {
+  inset: 14px;
+  background: radial-gradient(circle, rgba(12, 114, 85, 0.08) 0%, transparent 70%);
+  border: 1px solid rgba(12, 114, 85, 0.08);
+}
+
+.empty-visual svg {
+  position: relative;
+  z-index: 1;
+  animation: float 3.2s ease-in-out infinite;
+}
+
+@keyframes rotate-dashed {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
